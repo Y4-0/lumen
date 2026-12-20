@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Contact</p>
+    <h1>Tell us about <em>your project</em></h1>
+    <p class="lede">We reply within two business days. Tell us the budget range, the deadline and the dream — we'll handle the rest.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container contact-grid">
+    <form class="contact-form" method="post" action="/contact">
+      {% if sent %}
+      <div class="form-success" role="status">
+        <strong>Message received.</strong> Thank you — we'll be in touch within two business days.
+      </div>
+      {% endif %}
+
+      <label class="field">
+        <span>Name</span>
+        <input type="text" name="name" required autocomplete="name" placeholder="Ada Lovelace" />
+      </label>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" name="email" required autocomplete="email" placeholder="ada@company.com" />
+      </label>
+      <label class="field">
+        <span>Project details</span>
+        <textarea name="message" rows="6" required placeholder="What are you building, who is it for, and when do you need it?"></textarea>
+      </label>
+      <button class="btn btn-primary" type="submit">Send message →</button>
+    </form>
+
+    <aside class="contact-aside">
+      <div class="aside-card">
+        <h3>Email</h3>
+        <p><a href="mailto:hello@lumen.studio">hello@lumen.studio</a></p>
+      </div>
+      <div class="aside-card">
+        <h3>Studio</h3>
+        <p>Skippergata 22<br/>0154 Oslo, Norway</p>
+      </div>
+      <div class="aside-card">
+        <h3>Elsewhere</h3>
+        <p><a href="https://github.com" rel="noopener">GitHub</a> ·
+           <a href="https://dribbble.com" rel="noopener">Dribbble</a> ·
+           <a href="https://are.na" rel="noopener">Are.na</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

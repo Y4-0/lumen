@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="slider" data-autoplay="7000">
+      <div class="slider-track">
+        {% for slide in slides %}
+        <div class="slider-slide">
+          {% include "partials/slide.html" %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="slider-meta">
+        <div class="slider-count"><span class="cur">01</span><span class="sep">/</span><span class="tot">03</span></div>
+        <div class="slider-dots" role="tablist" aria-label="Featured slides"></div>
+      </div>
+      <button class="slider-btn slider-prev" type="button" aria-label="Previous slide">‹</button>
+      <button class="slider-btn slider-next" type="button" aria-label="Next slide">›</button>
+    </div>
+
+    <div class="hero-stats">
+      {% for (value, label) in stats %}
+      <div class="stat">
+        <span class="stat-value">{{ value }}</span>
+        <span class="stat-label">{{ label }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Brand Identity ✦ Web Design ✦ Rust Engineering ✦ Design Systems ✦ Motion ✦ E-commerce ✦ Dashboards ✦ Publishing</span>
+    <span>Brand Identity ✦ Web Design ✦ Rust Engineering ✦ Design Systems ✦ Motion ✦ E-commerce ✦ Dashboards ✦ Publishing</span>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What we do</p>
+      <h2>Design systems and the code that powers them</h2>
+    </div>
+    <div class="card-grid">
+      <article class="feature-card">
+        <div class="feature-icon">◈</div>
+        <h3>Design systems</h3>
+        <p>Tokens, components and motion guidelines that keep every surface coherent — from landing page to admin panel.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">⚙</div>
+        <h3>Rust engineering</h3>
+        <p>Axum services, Askama-rendered HTML and lean CSS. Fast by default, secure by construction.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">✦</div>
+        <h3>Motion &amp; interaction</h3>
+        <p>Shared slide components, scroll-driven reveals and physics-based easing that feels alive.</p>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+<article class="slide-card {{ slide.tone }}{% if slide.link != "" %} is-link{% endif %}">
+  <div class="slide-glow" aria-hidden="true"></div>
+  <div class="slide-sheen" aria-hidden="true"></div>
+  <span class="slide-num" aria-hidden="true">{{ slide.num }}</span>
+  <p class="slide-kicker">{{ slide.kicker }}</p>
+  <h3 class="slide-title">{{ slide.title }}</h3>
+  <p class="slide-body">{{ slide.body }}</p>
+  <span class="slide-tag">{{ slide.tag }}</span>
+  {% if slide.link != "" %}
+  <a class="slide-hit" href="{{ slide.link }}" aria-label="View case study: {{ slide.title }}"></a>
+  {% endif %}
+</article>

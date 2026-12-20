@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="detail-hero">
+  <div class="container">
+    <a class="back-link" href="/work">← All work</a>
+    <div class="detail-hero-card">
+      {% include "partials/slide.html" %}
+    </div>
+    <div class="detail-meta">
+      <span class="meta-chip">Client — {{ client }}</span>
+      <span class="meta-chip">Year — {{ year }}</span>
+      <span class="meta-chip meta-wide">{{ scope }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container detail-grid">
+    <div class="detail-col">
+      <p class="eyebrow">The challenge</p>
+      <p class="detail-text">{{ challenge }}</p>
+    </div>
+    <div class="detail-col">
+      <p class="eyebrow">Our approach</p>
+      <p class="detail-text">{{ approach }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Outcomes</p>
+      <h2>Measured, not promised</h2>
+    </div>
+    <div class="hero-stats">
+      {% for (value, label) in results %}
+      <div class="stat">
+        <span class="stat-value" data-count>{{ value }}</span>
+        <span class="stat-label">{{ label }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    </div>
+  </div>
+</section>
+
+{% if related.len() > 0 %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Keep exploring</p>
+      <h2>More case studies</h2>
+    </div>
+    <div class="slider slider-grid" data-autoplay="0">
+      <div class="slider-track">
+        {% for slide in related %}
+        <div class="slider-slide">
+          {% include "partials/slide.html" %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="slider-meta">
+        <div class="slider-count"><span class="cur">01</span><span class="sep">/</span><span class="tot">03</span></div>
+        <div class="slider-dots" role="tablist" aria-label="Related projects"></div>
+      </div>
+      <button class="slider-btn slider-prev" type="button" aria-label="Previous project">‹</button>
+      <button class="slider-btn slider-next" type="button" aria-label="Next project">›</button>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container cta-band">
+    <div>
+      <h2>Want results like these?</h2>
+      <p>Tell us about your project — we reply within two business days.</p>
+    </div>
+    <a class="btn btn-primary" href="/contact">Start a project</a>
+  </div>
+</section>
+{% endblock %}
