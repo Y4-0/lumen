@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ title }}</title>
   <meta name="description" content="Lumen — an independent design & engineering studio crafting fast, resilient web experiences." />
-  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=0.2.1" />
   <script>
     // Apply saved/system theme before first paint to avoid flash.
     (function () {
@@ -14,11 +14,23 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="stylesheet" href="/static/css/style.css?v=0.2.0" />
+  <link rel="stylesheet" href="/static/css/style.css?v=0.2.1" />
 </head>
 <body>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
-  <div id="loader" aria-hidden="true"><span class="loader-mark"></span></div>
+  <div id="loader" aria-hidden="true">
+    <span class="loader-mark">
+      <svg viewBox="0 0 24 24" width="58" height="58" aria-hidden="true">
+        <defs>
+          <linearGradient id="lumen-moon-loader" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color: var(--accent)" />
+            <stop offset="100%" style="stop-color: var(--accent-2)" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#lumen-moon-loader)" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+      </svg>
+    </span>
+  </div>
   <div id="scroll-progress" aria-hidden="true"></div>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
@@ -27,7 +39,17 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="Lumen home">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <defs>
+              <linearGradient id="lumen-moon-header" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color: var(--accent)" />
+                <stop offset="100%" style="stop-color: var(--accent-2)" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#lumen-moon-header)" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </span>
         <span class="brand-name">Lumen</span>
       </a>
 
@@ -63,7 +85,17 @@
     <div class="container footer-grid">
       <div>
         <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <defs>
+                <linearGradient id="lumen-moon-footer" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color: var(--accent)" />
+                  <stop offset="100%" style="stop-color: var(--accent-2)" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#lumen-moon-footer)" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          </span>
           <span class="brand-name">Lumen</span>
         </a>
         <p class="footer-note">Design &amp; engineering for the modern web.<br/>Built with Rust, served in microseconds.</p>
@@ -82,6 +114,6 @@
     </div>
   </footer>
 
-  <script src="/static/js/main.js?v=0.2.0" defer></script>
+  <script src="/static/js/main.js?v=0.2.1" defer></script>
 </body>
 </html>

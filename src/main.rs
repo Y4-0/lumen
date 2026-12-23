@@ -217,6 +217,9 @@ mod tests {
         let (res, html) = get_path("/").await;
         assert_eq!(res.status(), StatusCode::OK);
         assert!(html.contains("Lumen"));
+        assert!(html.contains("lumen-moon-header"));
+        assert!(html.contains("lumen-moon-footer"));
+        assert!(html.contains("lumen-moon-loader"));
         assert!(html.contains("Pure Rust SSR."));
         assert_eq!(
             res.headers()
