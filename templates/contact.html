@@ -17,20 +17,25 @@
         <strong>Message received.</strong> Thank you — we'll be in touch within two business days.
       </div>
       {% endif %}
+      {% if !error.is_empty() %}
+      <div class="form-error" role="alert">
+        <strong>Please check your message.</strong> {{ error }}
+      </div>
+      {% endif %}
 
       <label class="field">
         <span>Name</span>
-        <input type="text" name="name" required autocomplete="name" placeholder="Ada Lovelace" />
+        <input type="text" name="name" value="{{ name }}" maxlength="120" required autocomplete="name" placeholder="Ada Lovelace" />
       </label>
       <label class="field">
         <span>Email</span>
-        <input type="email" name="email" required autocomplete="email" placeholder="ada@company.com" />
+        <input type="email" name="email" value="{{ email }}" maxlength="254" required autocomplete="email" placeholder="ada@company.com" />
       </label>
       <label class="field">
         <span>Project details</span>
-        <textarea name="message" rows="6" required placeholder="What are you building, who is it for, and when do you need it?"></textarea>
+        <textarea name="message" rows="6" maxlength="5000" required placeholder="What are you building, who is it for, and when do you need it?">{{ message }}</textarea>
       </label>
-      <button class="btn btn-primary" type="submit">Send message →</button>
+      <button class="btn btn-primary" type="submit" data-sending="Sending…">Send message →</button>
     </form>
 
     <aside class="contact-aside">

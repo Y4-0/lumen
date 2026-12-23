@@ -1,28 +1,57 @@
 use askama::Template;
 use axum::{
-    extract::{Form, Path},
+    extract::{Form, Path, Query},
     http::StatusCode,
-    response::{Html, IntoResponse, Response},
+    response::{Html, IntoResponse, Redirect, Response},
 };
 use serde::Deserialize;
 
-fn render<T: Template>(tpl: T) -> Response {
+fn render_with_status<T: Template>(status: StatusCode, tpl: T) -> Response {
     match tpl.render() {
-        Ok(html) => Html(html).into_response(),
-        Err(e) => (
-            StatusCode::INTERNAL_SERVER_ERROR,
-            format!("template error: {e}"),
-        )
-            .into_response(),
+        Ok(html) => (status, Html(html)).into_response(),
+        Err(e) => {
+            eprintln!("template render error: {e}");
+            let fallback = ErrorPage {
+                title: "Server error — Lumen",
+                active: "",
+                status_code: 500,
+                heading: "Something went wrong",
+                message: "We hit an unexpected error while rendering this page. Please try again shortly.",
+            };
+            match fallback.render() {
+                Ok(html) => (StatusCode::INTERNAL_SERVER_ERROR, Html(html)).into_response(),
+                Err(fallback_err) => {
+                    eprintln!("error template render failed: {fallback_err}");
+                    (
+                        StatusCode::INTERNAL_SERVER_ERROR,
+                        Html("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>500 — Lumen</title></head><body><h1>500 — Internal Server Error</h1><p>Please try again shortly.</p></body></html>"),
+                    )
+                        .into_response()
+                }
+            }
+        }
     }
 }
 
+fn render<T: Template>(tpl: T) -> Response {
+    render_with_status(StatusCode::OK, tpl)
+}
+
+pub async fn healthz() -> impl IntoResponse {
+    (StatusCode::OK, "ok")
+}
+
 pub async fn not_found() -> Response {
-    (
+    render_with_status(
         StatusCode::NOT_FOUND,
-        Html("<h1>404 — nowhere to slide</h1>"),
+        ErrorPage {
+            title: "404 — Lumen",
+            active: "",
+            status_code: 404,
+            heading: "Nowhere to slide",
+            message: "The page you're looking for doesn't exist or has moved. Try heading back home or browsing selected work.",
+        },
     )
-        .into_response()
 }
 
 #[derive(Clone)]
@@ -174,6 +203,20 @@ struct Contact {
     title: &'static str,
     active: &'static str,
     sent: bool,
+    error: String,
+    name: String,
+    email: String,
+    message: String,
+}
+
+#[derive(Template)]
+#[template(path = "error.html")]
+struct ErrorPage {
+    title: &'static str,
+    active: &'static str,
+    status_code: u16,
+    heading: &'static str,
+    message: &'static str,
 }
 
 // ---------- Handlers ----------
@@ -215,11 +258,20 @@ pub async fn work_detail(Path(slug): Path<String>) -> Response {
     }
 }
 
-pub async fn contact() -> Response {
+#[derive(Deserialize)]
+pub struct ContactQuery {
+    sent: Option<String>,
+}
+
+pub async fn contact(Query(q): Query<ContactQuery>) -> Response {
     render(Contact {
         title: "Contact — Lumen",
         active: "contact",
-        sent: false,
+        sent: q.sent.as_deref() == Some("1"),
+        error: String::new(),
+        name: String::new(),
+        email: String::new(),
+        message: String::new(),
     })
 }
 
@@ -378,13 +430,64 @@ pub struct ContactForm {
     message: String,
 }
 
+fn is_valid_email(email: &str) -> bool {
+    if email.is_empty() || email.len() > 254 || email.chars().any(char::is_whitespace) {
+        return false;
+    }
+    let Some((local, domain)) = email.split_once('@') else {
+        return false;
+    };
+    if local.is_empty() || domain.contains('@') || !domain.contains('.') {
+        return false;
+    }
+    domain.split('.').all(|label| !label.is_empty())
+}
+
+fn validate_contact(name: &str, email: &str, message: &str) -> Option<&'static str> {
+    if name.is_empty() {
+        return Some("Please enter your name.");
+    }
+    if name.chars().count() > 120 {
+        return Some("Name must be 120 characters or fewer.");
+    }
+    if !is_valid_email(email) {
+        return Some("Please enter a valid email address.");
+    }
+    if message.is_empty() {
+        return Some("Please share a few details about your project.");
+    }
+    if message.chars().count() > 5000 {
+        return Some("Message must be 5,000 characters or fewer.");
+    }
+    None
+}
+
 pub async fn contact_submit(Form(f): Form<ContactForm>) -> Response {
-    // In production: validate, persist, notify. Here we just render a
-    // confirmation state on the same template.
-    let _ = (f.name, f.email, f.message);
-    render(Contact {
-        title: "Contact — Lumen",
-        active: "contact",
-        sent: true,
-    })
+    let name = f.name.trim().to_string();
+    let email = f.email.trim().to_string();
+    let message = f.message.trim().to_string();
+
+    if let Some(err) = validate_contact(&name, &email, &message) {
+        return render_with_status(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            Contact {
+                title: "Contact — Lumen",
+                active: "contact",
+                sent: false,
+                error: err.to_string(),
+                name,
+                email,
+                message,
+            },
+        );
+    }
+
+    // In production: persist or dispatch via email provider without logging full PII.
+    println!(
+        "contact submission accepted (name_len={}, message_len={})",
+        name.chars().count(),
+        message.chars().count()
+    );
+
+    Redirect::to("/contact?sent=1").into_response()
 }

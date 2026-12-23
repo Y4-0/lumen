@@ -42,7 +42,6 @@
       </div>
       {% endfor %}
     </div>
-    </div>
   </div>
 </section>
 
@@ -53,7 +52,7 @@
       <p class="eyebrow">Keep exploring</p>
       <h2>More case studies</h2>
     </div>
-    <div class="slider slider-grid" data-autoplay="0">
+    <div class="slider slider-grid" data-autoplay="0" role="region" aria-roledescription="carousel" aria-label="Related case studies" tabindex="0">
       <div class="slider-track">
         {% for slide in related %}
         <div class="slider-slide">
@@ -62,7 +61,7 @@
         {% endfor %}
       </div>
       <div class="slider-meta">
-        <div class="slider-count"><span class="cur">01</span><span class="sep">/</span><span class="tot">03</span></div>
+        <div class="slider-count"><span class="cur">01</span><span class="sep">/</span><span class="tot">{{ related.len() }}</span></div>
         <div class="slider-dots" role="tablist" aria-label="Related projects"></div>
       </div>
       <button class="slider-btn slider-prev" type="button" aria-label="Previous project">‹</button>

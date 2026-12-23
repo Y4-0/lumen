@@ -3,7 +3,7 @@
 {% block content %}
 <section class="hero">
   <div class="container">
-    <div class="slider" data-autoplay="7000">
+    <div class="slider" data-autoplay="7000" role="region" aria-roledescription="carousel" aria-label="Featured highlights" tabindex="0">
       <div class="slider-track">
         {% for slide in slides %}
         <div class="slider-slide">
@@ -59,6 +59,30 @@
         <h3>Motion &amp; interaction</h3>
         <p>Shared slide components, scroll-driven reveals and physics-based easing that feels alive.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="engine-card">
+      <div class="engine-copy">
+        <p class="eyebrow">Under the hood</p>
+        <h2>Zero JS frameworks. <em>Pure Rust SSR.</em></h2>
+        <p class="lede">Every page on Lumen is compiled from Askama templates into native machine code, served by Axum with gzip compression, strict security headers, and live <code>Server-Timing</code> telemetry.</p>
+        <div class="engine-actions">
+          <button id="ping-btn" class="btn btn-primary" type="button">Ping /healthz</button>
+          <span id="ping-readout" class="ping-readout" aria-live="polite">Click to measure live round-trip &amp; server render time</span>
+        </div>
+      </div>
+      <div class="engine-specs" aria-label="Architecture specifications">
+        <div class="spec-row"><span class="spec-k">Runtime</span><span class="spec-v">Rust 2024 · Tokio</span></div>
+        <div class="spec-row"><span class="spec-k">Router</span><span class="spec-v">Axum 0.8 + Tower-HTTP</span></div>
+        <div class="spec-row"><span class="spec-k">Templates</span><span class="spec-v">Askama 0.16 (compile-time)</span></div>
+        <div class="spec-row"><span class="spec-k">Transport</span><span class="spec-v">Gzip · CSP · Cache-Control</span></div>
+        <div class="spec-row"><span class="spec-k">Deploy</span><span class="spec-v">Multi-stage Docker · Render</span></div>
+        <div class="spec-row"><span class="spec-k">Last SSR</span><span class="spec-v" id="ssr-timing">—</span></div>
+      </div>
     </div>
   </div>
 </section>

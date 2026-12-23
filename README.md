@@ -28,8 +28,9 @@
 | `/work` | `GET` | Portfolio carousel featuring 4 interactive case studies |
 | `/work/{slug}` | `GET` | Dynamic case study detail page (`ledgerline`, `atelier-nord`, `pulsegrid`, `fieldnotes`) |
 | `/about` | `GET` | Studio overview and 3 core engineering/design principles |
-| `/contact` | `GET` / `POST` | Contact form with server-side form parsing and confirmation state |
-| `/static/*` | `GET` | Static CSS and JavaScript assets served via `tower-http` |
+| `/contact` | `GET` / `POST` | Contact form with server-side validation, error preservation, and `303` PRG redirect (`/contact?sent=1`) |
+| `/healthz` | `GET` | Lightweight health check endpoint (`200 OK`) for Docker and Render |
+| `/static/*` | `GET` | Static CSS and JavaScript assets served via `tower-http` with `Cache-Control` and gzip |
 
 ## 🚀 Quick Start
 
@@ -42,6 +43,26 @@ cargo run
 ```
 
 Open **`http://127.0.0.1:3000`** in your browser.
+
+### Docker & Render Deployment
+
+Build and run the multi-stage production container locally:
+
+```bash
+docker build -t lumen .
+docker run --rm -p 3000:3000 lumen
+```
+
+To deploy a live preview on **Render**, push this repo to GitHub and choose **New → Blueprint** in Render — the included [`render.yaml`](./render.yaml) configures the Docker service, `HOST=0.0.0.0`, and `/healthz` health check automatically.
+
+**Environment variables:**
+- `HOST` — bind address (defaults to `127.0.0.1` locally, `0.0.0.0` when `PORT` or `RENDER` is set)
+- `PORT` — listen port (defaults to `3000`)
+
+**Tests:**
+```bash
+cargo test
+```
 
 **Shortcuts & Tips:**
 - Press **`T`** anywhere (outside form inputs) to toggle **Dark / Light** mode.
