@@ -7,8 +7,7 @@
 
 `Rust (Edition 2024)` · `Axum 0.8` · `Askama 0.16` · `Tokio` · `Vanilla HTML / CSS / JS`
 
-<!-- Once deployed, replace #live-preview below with your live URL -->
-**[ ✦ Live Preview → ](#live-preview)**
+**[ ✦ Live Preview → ](https://lumen-5pof.onrender.com/)**
 
 </div>
 
